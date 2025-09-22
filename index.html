@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>馬來西亞商業設立檢查清單</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        color: #2c3e50;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px;
+        text-align: center;
+      }
+
+      .header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+
+      .header p {
+        font-size: 1.1em;
+        opacity: 0.95;
+      }
+
+      .progress-bar {
+        background: rgba(255, 255, 255, 0.2);
+        height: 8px;
+        border-radius: 4px;
+        margin-top: 30px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: white;
+        border-radius: 4px;
+        width: 0%;
+        transition: width 0.3s ease;
+      }
+
+      .content {
+        padding: 40px;
+      }
+
+      .phase {
+        margin-bottom: 50px;
+      }
+
+      .phase-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e8e8e8;
+      }
+
+      .phase-number {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.5em;
+        margin-right: 20px;
+        flex-shrink: 0;
+      }
+
+      .phase-title {
+        flex-grow: 1;
+      }
+
+      .phase-title h2 {
+        color: #2c3e50;
+        font-size: 1.6em;
+        margin-bottom: 5px;
+      }
+
+      .phase-title p {
+        color: #7f8c8d;
+        font-size: 0.95em;
+      }
+
+      .step {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-left: 4px solid #667eea;
+        transition: all 0.3s ease;
+      }
+
+      .step:hover {
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.1);
+        transform: translateX(5px);
+      }
+
+      .step-header {
+        display: flex;
+        align-items: start;
+        margin-bottom: 15px;
+      }
+
+      .checkbox {
+        width: 24px;
+        height: 24px;
+        margin-right: 15px;
+        margin-top: 2px;
+        cursor: pointer;
+        accent-color: #667eea;
+      }
+
+      .step-title {
+        flex-grow: 1;
+        font-weight: 600;
+        font-size: 1.1em;
+        color: #2c3e50;
+      }
+
+      .step-content {
+        margin-left: 39px;
+        color: #555;
+      }
+
+      .action-box {
+        background: white;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 15px;
+        margin-top: 12px;
+      }
+
+      .action-label {
+        font-weight: 600;
+        color: #667eea;
+        margin-bottom: 8px;
+        font-size: 0.9em;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .requirement-list {
+        list-style: none;
+        margin-top: 10px;
+      }
+
+      .requirement-list li {
+        position: relative;
+        padding-left: 25px;
+        margin-bottom: 8px;
+        color: #555;
+      }
+
+      .requirement-list li:before {
+        content: "▸";
+        position: absolute;
+        left: 0;
+        color: #667eea;
+        font-weight: bold;
+      }
+
+      .critical {
+        background: #ffeef0;
+        border: 1px solid #cc1042;
+        padding: 10px;
+        border-radius: 6px;
+        margin-top: 10px;
+      }
+
+      .critical strong {
+        color: #cc1042;
+      }
+
+      .deadline {
+        display: inline-block;
+        background: #ffeef0;
+        color: #cc1042;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        font-weight: 600;
+        margin-top: 8px;
+      }
+
+      .footer {
+        background: #f8f9fa;
+        padding: 30px;
+        text-align: center;
+        color: #7f8c8d;
+        border-top: 1px solid #e8e8e8;
+      }
+
+      @media print {
+        body {
+          background: white;
+          padding: 0;
+        }
+        .container {
+          box-shadow: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .header h1 {
+          font-size: 1.8em;
+        }
+        .content {
+          padding: 20px;
+        }
+        .phase-title h2 {
+          font-size: 1.3em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>馬來西亞商業設立檢查清單</h1>
+        <p>公司註冊與營運完整指南</p>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- Phase 1 -->
+        <div class="phase">
+          <div class="phase-header">
+            <div class="phase-number">1</div>
+            <div class="phase-title">
+              <h2>商業註冊與公司成立</h2>
+              <p>您的私人有限公司（Sdn. Bhd.）的法律設立</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header">
+              <input type="checkbox" class="checkbox" id="step1" />
+              <label for="step1" class="step-title"
+                >步驟 1：委任持牌公司秘書</label
+              >
+            </div>
+            <div class="step-content">
+              <p>根據2016年公司法強制規定 - 他們將指導整個註冊流程。</p>
+              <div class="action-box">
+                <div class="action-label">所需行動</div>
+                <p>聘請提供公司秘書服務的馬來西亞公司作為與SSM的官方聯絡人。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header">
+              <input type="checkbox" class="checkbox" id="step2" />
+              <label for="step2" class="step-title"
+                >步驟 2：提議並預留公司名稱</label
+              >
+            </div>
+            <div class="step-content">
+              <p>名稱必須獨特且獲得SSM批准。</p>
+              <div class="action-box">
+                <div class="action-label">所需行動</div>
+                <p>
+                  向您的公司秘書提供3-5個建議的公司名稱以進行名稱搜索和預留。
+                </p>
+                <span class="deadline">⏱ 批准後可保留30天</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header">
+              <input type="checkbox" class="checkbox" id="step3" />
+              <label for="step3" class="step-title">步驟 3：準備註冊文件</label>
+            </div>
+            <div class="step-content">
+              <p>收集所有必要的資料並委任所需的董事。</p>
+              <div class="action-box">
+                <div class="action-label">所需文件</div>
+                <ul class="requirement-list">
+                  <li>主要業務活動描述</li>
+                  <li>馬來西亞註冊辦公室地址（實體地址，非郵政信箱）</li>
+                  <li>外國董事的護照副本和地址</li>
+                  <li>本地居民董事詳細資料（強制性要求）</li>
+                  <li>股東的公司註冊文件</li>
+                  <li>實繳資本聲明（最少RM1）</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header">
+              <input type="checkbox" class="checkbox" id="step4" />
+              <label for="step4" class="step-title"
+                >步驟 4：提交給公司委員會（SSM）</label
+              >
+            </div>
+            <div class="step-content">
+              <p>通過MyCoID門戶網站進行電子提交。</p>
+              <div class="action-box">
+                <div class="action-label">所需行動</div>
+                <p>審核並簽署所有文件。等待註冊通知證書。</p>
+                <span class="deadline">⏱ 處理時間：3-5個工作日</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="phase">
+          <div class="phase-header">
+            <div class="phase-number">2</div>
+            <div class="phase-title">
+              <h2>註冊後與營運設置</h2>
+              <p>成為完全營運所需的基本註冊</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header">
+              <input type="checkbox" class="checkbox" id="step5" />
+              <label for="step5" class="step-title"
+                >步驟 5：開設公司銀行賬戶</label
+              >
+            </div>
+            <div class="step-content">
+              <p>所有金融交易必需。</p>
+              <div class="action-box">
+                <div class="action-label">所需行動</div>
+                <p>
+                  從公司秘書處獲取經認證的註冊文件。某些銀行可能需要外國董事親自到場。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header">
+              <input type="checkbox" class="checkbox" id="step6" />
+              <label for="step6" class="step-title">步驟 6：註冊所得稅</label>
+            </div>
+            <div class="step-content">
+              <p>向內陸稅收局（LHDN/IRB）註冊。</p>
+              <div class="action-box">
+                <div class="action-label">所需行動</div>
+                <p>公司秘書協助納稅人註冊。接收官方稅務檔案號碼。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header">
+              <input type="checkbox" class="checkbox" id="step7" />
+              <label for="step7" class="step-title"
+                >步驟 7：獲取營業和產品執照</label
+              >
+            </div>
+            <div class="step-content">
+              <p>電子商務營運的強制性執照。</p>
+              <div class="action-box">
+                <div class="action-label">所需執照</div>
+                <ul class="requirement-list">
+                  <li>
+                    <strong>地方議會執照（PBT）：</strong
+                    >從地方當局獲取（DBKL、MBPJ等）
+                  </li>
+                  <li>
+                    <strong>NPRA產品批准：</strong>
+                    <ul style="margin-top: 5px; margin-left: 20px">
+                      <li>化妝品：需要通報</li>
+                      <li>保健品：需要註冊</li>
+                    </ul>
+                  </li>
+                </ul>
+                <div class="critical">
+                  <strong>⚠️ 關鍵事項：</strong
+                  >公司必須是正式的產品註冊持有人才能開始銷售。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header">
+              <input type="checkbox" class="checkbox" id="step8" />
+              <label for="step8" class="step-title">步驟 8：註冊為雇主</label>
+            </div>
+            <div class="step-content">
+              <p>聘用第一名員工前的強制性先決條件。</p>
+              <div class="action-box">
+                <div class="action-label">向三個法定機構註冊</div>
+                <ul class="requirement-list">
+                  <li><strong>EPF/KWSP：</strong>僱員公積金，用於退休儲蓄</li>
+                  <li>
+                    <strong>SOCSO/PERKESO：</strong>社會保障，用於傷害/殘疾計劃
+                  </li>
+                  <li><strong>EIS/SIP：</strong>就業保險制度，用於失業福利</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="phase">
+          <div class="phase-header">
+            <div class="phase-number">3</div>
+            <div class="phase-title">
+              <h2>聘用員工 - 1955年勞工法合規</h2>
+              <p>聘用和管理員工的法律要求</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header">
+              <input type="checkbox" class="checkbox" id="step9" />
+              <label for="step9" class="step-title"
+                >步驟 9：準備合規的委任書</label
+              >
+            </div>
+            <div class="step-content">
+              <p>具有強制性條款的具有法律約束力的僱傭合同。</p>
+              <div class="action-box">
+                <div class="action-label">強制性包含內容</div>
+                <ul class="requirement-list">
+                  <li>員工詳細資料（姓名、身份證/護照、地址）</li>
+                  <li>職位名稱、職責和開始日期</li>
+                  <li>薪資明細和工資期間</li>
+                  <li>工作時間（每週最多45小時）</li>
+                  <li>試用期（通常3-6個月）</li>
+                  <li>
+                    休假權利：
+                    <ul style="margin-top: 5px; margin-left: 20px">
+                      <li>年假：14-20天（根據服務年限）</li>
+                      <li>病假：14-22天（根據服務年限）</li>
+                      <li>公共假期：最少11個官方假期</li>
+                      <li>產假：98天 / 陪產假：7天</li>
+                    </ul>
+                  </li>
+                  <li>終止和通知期條款</li>
+                  <li>保密和不披露條款</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header">
+              <input type="checkbox" class="checkbox" id="step10" />
+              <label for="step10" class="step-title"
+                >步驟 10：向法定機構註冊新員工</label
+              >
+            </div>
+            <div class="step-content">
+              <p>為法定供款登記員工。</p>
+              <div class="action-box">
+                <div class="action-label">所需行動</div>
+                <p>
+                  在規定期限內向EPF、SOCSO和EIS註冊每位新員工，以確保正確的供款分配。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header">
+              <input type="checkbox" class="checkbox" id="step11" />
+              <label for="step11" class="step-title"
+                >步驟 11：設置合規的薪資系統</label
+              >
+            </div>
+            <div class="step-content">
+              <p>每月扣除和供款管理。</p>
+              <div class="action-box">
+                <div class="action-label">每月薪資任務</div>
+                <ul class="requirement-list">
+                  <li>
+                    <strong>員工扣除：</strong>
+                    <ul style="margin-top: 5px; margin-left: 20px">
+                      <li>EPF：薪資的11%</li>
+                      <li>SOCSO/EIS：薪資的約0.7%</li>
+                      <li>PCB（月度稅務）</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>雇主供款：</strong>
+                    <ul style="margin-top: 5px; margin-left: 20px">
+                      <li>EPF：薪資的12-13%</li>
+                      <li>SOCSO/EIS：薪資的約2%</li>
+                    </ul>
+                  </li>
+                  <li><strong>向EPF、SOCSO、LHDN繳付款項</strong></li>
+                  <li>
+                    <strong>發出詳細的薪資單（法律要求）</strong>
+                  </li>
+                </ul>
+                <span class="deadline">⏱ 付款截止日期：次月15日</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header">
+              <input type="checkbox" class="checkbox" id="step12" />
+              <label for="step12" class="step-title"
+                >步驟 12：年度雇主報告</label
+              >
+            </div>
+            <div class="step-content">
+              <p>提交所有員工薪酬的年度報告。</p>
+              <div class="action-box">
+                <div class="action-label">所需行動</div>
+                <p>
+                  準備並向LHDN提交E表格，申報上一年度所有員工的收入和扣除額。
+                </p>
+                <span class="deadline">⏱ 年度截止日期：3月31日</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>✓ 完成所有步驟以確保您的馬來西亞業務營運完全合法合規</p>
+      </div>
+    </div>
+
+    <script>
+      // Calculate and update progress based on checked boxes
+      function updateProgress() {
+        const checkboxes = document.querySelectorAll(".checkbox");
+        const checked = document.querySelectorAll(".checkbox:checked");
+        const percentage = (checked.length / checkboxes.length) * 100;
+        document.getElementById("progressBar").style.width = percentage + "%";
+
+        // Save progress to localStorage
+        checkboxes.forEach((cb, index) => {
+          localStorage.setItem("step_" + index, cb.checked);
+        });
+      }
+
+      // Load saved progress
+      window.addEventListener("load", () => {
+        const checkboxes = document.querySelectorAll(".checkbox");
+        checkboxes.forEach((cb, index) => {
+          const saved = localStorage.getItem("step_" + index);
+          if (saved === "true") {
+            cb.checked = true;
+          }
+        });
+        updateProgress();
+      });
+
+      // Add event listeners to all checkboxes
+      document.querySelectorAll(".checkbox").forEach((checkbox) => {
+        checkbox.addEventListener("change", updateProgress);
+      });
+
+      // Print functionality
+      window.addEventListener("keydown", (e) => {
+        if (e.ctrlKey && e.key === "p") {
+          window.print();
+        }
+      });
+    </script>
+  </body>
+</html>
